@@ -1,5 +1,11 @@
 # Changelog
 
+### 3.7.1 (08 Dec 2025)
+
+-   Fixed `pass.string` quotes escaping (#279)
+
+---
+
 ### 3.7.0 (15 Oct 2026)
 
 -   Added support to the creation of `shoebox://` / `wallet://` urls through a new PKPass method `.getWalletPassId()`;

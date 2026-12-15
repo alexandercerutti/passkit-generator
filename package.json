@@ -24,7 +24,7 @@
 	],
 	"dependencies": {
 		"do-not-zip": "^1.0.0",
-		"joi": "17.13.4",
+		"joi": "^17.13.9",
 		"node-forge": "^1.4.0",
 		"tslib": "^2.7.0"
 	},

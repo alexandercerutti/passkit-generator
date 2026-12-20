@@ -1,5 +1,11 @@
 # Changelog
 
+### 3.7.2 (20 Dec 2025)
+
+-   Updated Joi version to address CVEs (#281)
+
+---
+
 ### 3.7.1 (08 Dec 2025)
 
 -   Fixed `pass.string` quotes escaping (#279)

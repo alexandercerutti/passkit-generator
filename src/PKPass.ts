@@ -104,7 +104,22 @@ export default class PKPass extends Bundle {
 			certificates = source.certificates;
 		}
 
-		return new PKPass(buffers, certificates, props);
+		const pass = new PKPass(buffers, certificates, props);
+
+		if (source instanceof PKPass) {
+			/**
+			 * Translations live outside of the files list until the
+			 * pass gets exported, so they must be cloned separately.
+			 */
+
+			for (const [lang, translations] of Object.entries(
+				source[localizationSymbol],
+			)) {
+				pass.localize(lang, translations);
+			}
+		}
+
+		return pass;
 	}
 
 	/**

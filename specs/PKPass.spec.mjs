@@ -1974,6 +1974,24 @@ describe("PKPass", () => {
 			);
 		});
 
+		it("should clone the translations of another pkpass", async () => {
+			pkpass.addBuffer(
+				"it.lproj/pass.strings",
+				Buffer.from('"EVENT" = "Evento";'),
+			);
+			pkpass.localize("de", { EVENT: "Ereignis" });
+
+			const passcopy = await PKPass.from(pkpass);
+			const buffers = passcopy.getAsRaw();
+
+			expect(buffers["it.lproj/pass.strings"]?.toString("utf-8")).toBe(
+				'"EVENT" = "Evento";',
+			);
+			expect(buffers["de.lproj/pass.strings"]?.toString("utf-8")).toBe(
+				'"EVENT" = "Ereignis";',
+			);
+		});
+
 		it("should throw error when falsy value is passed as source", () => {
 			expect.assertions(5);
 

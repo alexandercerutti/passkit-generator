@@ -2334,6 +2334,34 @@ describe("PKPass", () => {
 			]);
 		});
 
+		it.each([
+			"boardingPass",
+			"coupon",
+			"eventTicket",
+			"generic",
+			"storeCard",
+			"posterGeneric",
+		])("should import the additionalInfoFields of %s", (type) => {
+			const additionalInfoFields = [
+				{ key: "terms", label: "Terms", value: "One use only" },
+			];
+
+			const pass = passWithStyles({
+				[type]: {
+					additionalInfoFields,
+					...(type === "boardingPass" && {
+						transitType: "PKTransitTypeAir",
+					}),
+				},
+			});
+
+			const passjsonGenerated = getGeneratedPassJson(pass);
+
+			expect(passjsonGenerated[type].additionalInfoFields).toEqual(
+				additionalInfoFields,
+			);
+		});
+
 		it("should export a type added through the types accessor", () => {
 			const pass = passWithStyles({
 				generic: { primaryFields: [{ key: "a", value: "classic" }] },

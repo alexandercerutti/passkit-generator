@@ -15,7 +15,7 @@ const ROOT = path.resolve(__dirname, "..");
  * @see https://github.com/alexandercerutti/passkit-generator/issues/248
  */
 
-describe("Bundling", () => {
+describe("NFT Bundling", () => {
 	it.each(["esm", "cjs"])(
 		"should not make nft trace the whole project (%s)",
 		async (format) => {

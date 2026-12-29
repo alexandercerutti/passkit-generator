@@ -28,15 +28,6 @@ export default async function getModelFolderContents(
 				/.+$/.test(path.parse(f).ext),
 		);
 
-		/**
-		 * `path.join` is used on purpose instead of `path.resolve`: when this
-		 * file gets bundled by webpack, @vercel/nft (Next.js build traces)
-		 * statically evaluates `path.resolve(modelPath, ...)` as "anything
-		 * inside cwd" and ends up tracing the whole project.
-		 *
-		 * @see https://github.com/alexandercerutti/passkit-generator/issues/248
-		 */
-
 		const modelRecords = await Promise.all(
 			modelSuitableRootPaths.map((fileOrDirectoryPath) =>
 				readFileOrDirectory(path.join(modelPath, fileOrDirectoryPath)),

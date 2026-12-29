@@ -2017,6 +2017,34 @@ describe("PKPass", () => {
 			}
 		});
 
+		it("should read all the files from a fs model with a relative path", async () => {
+			const absoluteModelPath = path.resolve(
+				__dirname,
+				EXAMPLE_PATH_RELATIVE,
+			);
+
+			const pass = await PKPass.from({
+				model: path.relative(process.cwd(), absoluteModelPath),
+				certificates: {
+					signerCert: SIGNER_CERT,
+					signerKey: SIGNER_KEY,
+					signerKeyPassphrase: SIGNER_KEY_PASSPHRASE,
+					wwdr: WWDR,
+				},
+			});
+
+			const buffers = pass.getAsRaw();
+
+			for (const [fileName, buffer] of Object.entries(modelFiles)) {
+				/** pass.json is generated again */
+				if (fileName === "pass.json") {
+					continue;
+				}
+
+				expect(buffers[fileName]).toEqual(buffer);
+			}
+		});
+
 		it("should throw an error if a model folder doesn't exist", () => {
 			expect(() =>
 				PKPass.from({

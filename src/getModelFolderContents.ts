@@ -30,9 +30,7 @@ export default async function getModelFolderContents(
 
 		const modelRecords = await Promise.all(
 			modelSuitableRootPaths.map((fileOrDirectoryPath) =>
-				readFileOrDirectory(
-					path.resolve(modelPath, fileOrDirectoryPath),
-				),
+				readFileOrDirectory(path.join(modelPath, fileOrDirectoryPath)),
 			),
 		);
 
